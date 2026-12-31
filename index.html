@@ -9,7 +9,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Cambria', Georgia, 'Times New Roman', serif;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -65,18 +65,40 @@
         }
 
         /* --- PAGE 2: DASHBOARD WINDOW --- */
-        #dashboard-screen {
+        #dashboard-wrapper {
             display: none;
             width: 100%;
             max-width: 1200px;
             margin: 12px auto;
+            animation: zoomIn 0.45s ease-out;
+        }
+
+        .portal-banner {
+            text-align: center;
+            font-family: 'Cambria', Georgia, 'Times New Roman', serif;
+            font-size: clamp(1.15rem, 3.4vw, 2.35rem);
+            font-weight: 700;
+            letter-spacing: clamp(1px, 0.4vw, 3px);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            background: linear-gradient(90deg, #00f5a0, #00d9f5, #ff9a44, #00f5a0);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 6px 18px rgba(0, 217, 245, 0.35));
+            animation: shineText 6s linear infinite;
+            white-space: nowrap;
+        }
+
+        #dashboard-screen {
+            width: 100%;
             background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(15px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 18px;
             padding: clamp(16px, 4vw, 30px);
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-            animation: zoomIn 0.45s ease-out;
         }
 
         .dashboard-header {
@@ -174,6 +196,11 @@
             line-height: 1.3;
         }
 
+        .action-btn.hidden-slot {
+            visibility: hidden;
+            pointer-events: none;
+        }
+
         .action-btn:active {
             transform: scale(0.98);
             background: linear-gradient(90deg, #00d2ff, #3a7bd5);
@@ -206,6 +233,155 @@
             background: rgba(255, 255, 255, 0.14);
             border: 1px solid rgba(255, 255, 255, 0.25);
             border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* --- AUTH POPUP MODAL --- */
+        .auth-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 12, 18, 0.78);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .auth-overlay.active {
+            display: flex;
+        }
+
+        .auth-modal {
+            width: 100%;
+            max-width: 400px;
+            background: linear-gradient(160deg, rgba(22, 43, 56, 0.96), rgba(13, 25, 34, 0.98));
+            border: 1px solid rgba(0, 210, 255, 0.45);
+            border-radius: 18px;
+            padding: 26px 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 25px rgba(0, 210, 255, 0.2);
+            position: relative;
+            animation: zoomIn 0.25s ease-out;
+        }
+
+        .auth-modal.shake {
+            animation: shakeBox 0.35s ease;
+        }
+
+        .auth-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-close:hover {
+            background: rgba(255, 75, 43, 0.35);
+        }
+
+        .auth-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #00f5a0;
+            background: rgba(0, 245, 160, 0.12);
+            border: 1px solid rgba(0, 245, 160, 0.35);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .auth-modal h2 {
+            font-size: 1.35rem;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .auth-target {
+            font-size: 0.9rem;
+            color: #9ec5d8;
+            margin-bottom: 18px;
+        }
+
+        .auth-target strong {
+            color: #00d2ff;
+        }
+
+        .auth-field {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .auth-field label {
+            display: block;
+            font-size: 0.85rem;
+            color: #d7e6ee;
+            margin-bottom: 6px;
+            letter-spacing: 0.4px;
+        }
+
+        .auth-field input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(0, 0, 0, 0.35);
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .auth-field input:focus {
+            border-color: #00d2ff;
+            box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.2);
+        }
+
+        .auth-error {
+            min-height: 20px;
+            font-size: 0.86rem;
+            color: #ff6b6b;
+            margin-bottom: 12px;
+        }
+
+        .auth-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .auth-submit {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #00d2ff, #0083b0);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 210, 255, 0.3);
+        }
+
+        .auth-cancel {
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.08);
+            color: #dce6ec;
+            font-size: 0.95rem;
             cursor: pointer;
         }
 
@@ -260,6 +436,17 @@
             from { opacity: 0; transform: scale(0.96); }
             to { opacity: 1; transform: scale(1); }
         }
+
+        @keyframes shineText {
+            to { background-position: 250% center; }
+        }
+
+        @keyframes shakeBox {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-5px); }
+        }
     </style>
 </head>
 <body>
@@ -273,67 +460,121 @@
     </div>
 
     <!-- PAGE 2: MAIN WINDOW WITH 4 CARDS -->
-    <div id="dashboard-screen">
-        <div class="dashboard-header">
-            <h1>Main Control Panel</h1>
-            <div class="header-actions">
-                <a href="https://kv23-codar.github.io/SDL-lobby-performance/" target="_blank" rel="noopener noreferrer" class="overview-btn">Lobby Overview</a>
-                <a href="https://kv23-codar.github.io/my-first-website/" target="_blank" rel="noopener noreferrer" class="overview-btn">Running Room Overview</a>
+    <div id="dashboard-wrapper">
+        <div class="portal-banner">SOUTH EAST CENTRAL RAILWAY - SDL</div>
+
+        <div id="dashboard-screen">
+            <div class="dashboard-header">
+                <h1>Main Control Panel</h1>
+                <div class="header-actions">
+                    <a href="https://kv23-codar.github.io/SDL-lobby-performance/" target="_blank" rel="noopener noreferrer" class="overview-btn">Lobby Overview</a>
+                    <a href="https://kv23-codar.github.io/my-first-website/" target="_blank" rel="noopener noreferrer" class="overview-btn">Running Room Overview</a>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">1. Staff</div>
+                    <div class="btn-container">
+                        <a href="https://forms.gle/WGzW7MZiAKAoAh9u5" target="_blank" rel="noopener noreferrer" class="action-btn">Feed Personal Biodata</a>
+                        <a href="https://chat.whatsapp.com/BEB8TzGCryiHtDMqk8JqqC?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="action-btn">Join CCC Whatsaap Group</a>
+                        <a href="https://kv23-codar.github.io/FSD---WT---DET.-distribution/" target="_blank" rel="noopener noreferrer" class="action-btn">Issue FSD, Walki-Talki, Detonator</a>
+                        <a href="https://forms.gle/Wvr4Sjy4oioYk3ue8" target="_blank" rel="noopener noreferrer" class="action-btn">Feed Energy Consumption</a>
+                        <a href="https://kv23-codar.github.io/PDD-PAD/" target="_blank" rel="noopener noreferrer" class="action-btn">Feed PDD &amp; PAD</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">2. Info Hub</div>
+                    <div class="btn-container">
+                        <a href="https://srdeeopbsp.github.io/e-SECTIONAL-ROAD-LEARNING-VIDEOS/" class="action-btn">Section LR</a>
+                        <a href="https://safetysecrbsp.in/" class="action-btn">Safety</a>
+                        <a href="https://secr.indianrailways.gov.in/" class="action-btn">SECR Portal</a>
+                        <a href="#" class="action-btn hidden-slot" tabindex="-1" aria-hidden="true"></a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">3. Official use for Lobby</div>
+                    <div class="btn-container">
+                        <a href="https://srdeeopbsp.github.io/cccreport/crewposition.html" class="action-btn" onclick="return handleProtectedClick(event, this.href, 'Crew Position Data Entry Form', 'card3')">Crew Position Data Entry Form</a>
+                        <a href="#" class="action-btn hidden-slot" tabindex="-1" aria-hidden="true"></a>
+                        <a href="#" class="action-btn hidden-slot" tabindex="-1" aria-hidden="true"></a>
+                        <a href="#" class="action-btn hidden-slot" tabindex="-1" aria-hidden="true"></a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">4. Official use for Division work</div>
+                    <div class="btn-container">
+                        <a href="https://srdeeopbsp.github.io/cccreport" class="action-btn" onclick="return handleProtectedClick(event, this.href, 'CCC Report', 'card4')">CCC Report</a>
+                        <a href="https://srdeeopbsp.github.io/crewdistribution/" class="action-btn" onclick="return handleProtectedClick(event, this.href, 'Crew Distribution', 'card4')">Crew Distribution</a>
+                        <a href="#" class="action-btn hidden-slot" tabindex="-1" aria-hidden="true"></a>
+                        <a href="#" class="action-btn hidden-slot" tabindex="-1" aria-hidden="true"></a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="audio-bar" class="audio-bar">
+                <span id="audio-status">🎵 Welcome Music playing... (Will stop in 20 seconds)</span>
+                <button id="mute-btn" class="audio-btn" type="button" onclick="toggleMute()">Mute</button>
+                <button class="audio-btn" type="button" onclick="stopMusic()">Stop</button>
             </div>
         </div>
+    </div>
 
-        <div class="cards-grid">
-            <div class="card">
-                <div class="card-title">1. Staff</div>
-                <div class="btn-container">
-                    <a href="https://forms.gle/WGzW7MZiAKAoAh9u5" target="_blank" rel="noopener noreferrer" class="action-btn">Feed Personal Biodata</a>
-                    <a href="https://chat.whatsapp.com/BEB8TzGCryiHtDMqk8JqqC?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="action-btn">Join CCC Whatsaap Group</a>
-                    <a href="https://kv23-codar.github.io/FSD---WT---DET.-distribution/" target="_blank" rel="noopener noreferrer" class="action-btn">Issue FSD, Walki-Talki, Detonator</a>
-                    <a href="https://forms.gle/Wvr4Sjy4oioYk3ue8" target="_blank" rel="noopener noreferrer" class="action-btn">Feed Energy Consumption</a>
-                    <a href="https://kv23-codar.github.io/PDD-PAD/" target="_blank" rel="noopener noreferrer" class="action-btn">Feed PDD &amp; PAD</a>
+    <!-- AUTH POPUP MODAL FOR CARD 3 & CARD 4 -->
+    <div id="auth-overlay" class="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div id="auth-modal" class="auth-modal">
+            <button type="button" class="auth-close" aria-label="Close popup" onclick="closeAuthModal()">&times;</button>
+            <span id="auth-badge" class="auth-badge">Restricted Access</span>
+            <h2 id="auth-title">Official Login Required</h2>
+            <p class="auth-target">Destination: <strong id="auth-destination">Official Section</strong></p>
+
+            <form id="auth-form" onsubmit="verifyCredentials(event)">
+                <div class="auth-field">
+                    <label for="auth-id">User ID</label>
+                    <input id="auth-id" type="text" autocomplete="username" placeholder="Enter ID" required>
                 </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">2. Personal</div>
-                <div class="btn-container">
-                    <a href="#" class="action-btn">My Profile</a>
-                    <a href="#" class="action-btn">Personal Notes</a>
-                    <a href="#" class="action-btn">Payslip &amp; Tax</a>
-                    <a href="#" class="action-btn">Quick Links</a>
+                <div class="auth-field">
+                    <label for="auth-password">Password</label>
+                    <input id="auth-password" type="password" autocomplete="current-password" placeholder="Enter Password" required>
                 </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">3. Official use for Lobby Use</div>
-                <div class="btn-container">
-                    <a href="#" class="action-btn">Lobby Sign On / Off</a>
-                    <a href="#" class="action-btn">Crew Details</a>
-                    <a href="#" class="action-btn">Order Book</a>
-                    <a href="#" class="action-btn">Daily Running Report</a>
+                <div id="auth-error" class="auth-error"></div>
+                <div class="auth-actions">
+                    <button type="button" class="auth-cancel" onclick="closeAuthModal()">Cancel</button>
+                    <button type="submit" class="auth-submit">Verify &amp; Open</button>
                 </div>
-            </div>
-
-            <div class="card">
-                <div class="card-title">4. Official use for Division work</div>
-                <div class="btn-container">
-                    <a href="#" class="action-btn">Division Circulars</a>
-                    <a href="#" class="action-btn">CLI Data Feed</a>
-                    <a href="#" class="action-btn">Safety &amp; Counselling</a>
-                    <a href="#" class="action-btn">Monthly Reports</a>
-                </div>
-            </div>
-        </div>
-
-        <div id="audio-bar" class="audio-bar">
-            <span id="audio-status">🎵 Welcome Music playing... (Will stop in 20 seconds)</span>
-            <button id="mute-btn" class="audio-btn" type="button" onclick="toggleMute()">Mute</button>
-            <button class="audio-btn" type="button" onclick="stopMusic()">Stop</button>
+            </form>
         </div>
     </div>
 
     <script>
         let musicTimeout = null;
+        let pendingUrl = null;
+        let pendingCardKey = null;
+
+        // Card-specific Authorized IDs & Passwords
+        const CARD_CREDENTIALS = {
+            card3: {
+                label: 'Card 3 - Lobby Access',
+                storageKey: 'SDL_AUTH_CARD3',
+                users: {
+                    'KV23': '2520',
+                    'LM91': '3947',
+                    'RT47': '4173'
+                }
+            },
+            card4: {
+                label: 'Card 4 - Division Access',
+                storageKey: 'SDL_AUTH_CARD4',
+                users: {
+                    'KV23': '442520',
+                    'LM91': '593947',
+                    'RT47': '194173'
+                }
+            }
+        };
 
         function stopMusic() {
             const audio = document.getElementById('bg-music');
@@ -359,13 +600,13 @@
 
         function openDashboard() {
             const welcomeScreen = document.getElementById('welcome-screen');
-            const dashboardScreen = document.getElementById('dashboard-screen');
+            const dashboardWrapper = document.getElementById('dashboard-wrapper');
             const audio = document.getElementById('bg-music');
             const audioBar = document.getElementById('audio-bar');
             const muteBtn = document.getElementById('mute-btn');
 
             welcomeScreen.style.display = 'none';
-            dashboardScreen.style.display = 'block';
+            dashboardWrapper.style.display = 'block';
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
             if (musicTimeout) {
@@ -385,6 +626,93 @@
                 console.log("Audio file nahi mili ya browser ne block kiya:", error);
             });
         }
+
+        function isCardAuthenticated(cardKey) {
+            const config = CARD_CREDENTIALS[cardKey];
+            if (!config) return false;
+            const savedId = sessionStorage.getItem(config.storageKey);
+            return Boolean(savedId && Object.prototype.hasOwnProperty.call(config.users, savedId));
+        }
+
+        function handleProtectedClick(event, url, label, cardKey) {
+            if (!url || url === '#') {
+                event.preventDefault();
+                return false;
+            }
+
+            if (isCardAuthenticated(cardKey)) {
+                return true;
+            }
+
+            event.preventDefault();
+            pendingUrl = url;
+            pendingCardKey = cardKey;
+
+            const config = CARD_CREDENTIALS[cardKey];
+            document.getElementById('auth-badge').textContent = config ? config.label : 'Restricted Access';
+            document.getElementById('auth-destination').textContent = label || 'Official Section';
+            document.getElementById('auth-error').textContent = '';
+            document.getElementById('auth-id').value = '';
+            document.getElementById('auth-password').value = '';
+
+            const overlay = document.getElementById('auth-overlay');
+            overlay.classList.add('active');
+
+            setTimeout(() => {
+                document.getElementById('auth-id').focus();
+            }, 50);
+
+            return false;
+        }
+
+        function closeAuthModal() {
+            pendingUrl = null;
+            pendingCardKey = null;
+            document.getElementById('auth-overlay').classList.remove('active');
+            document.getElementById('auth-error').textContent = '';
+        }
+
+        function verifyCredentials(event) {
+            event.preventDefault();
+
+            const config = CARD_CREDENTIALS[pendingCardKey];
+            const enteredId = document.getElementById('auth-id').value.trim().toUpperCase();
+            const enteredPass = document.getElementById('auth-password').value.trim();
+            const errorEl = document.getElementById('auth-error');
+            const modalEl = document.getElementById('auth-modal');
+
+            if (
+                config &&
+                Object.prototype.hasOwnProperty.call(config.users, enteredId) &&
+                config.users[enteredId] === enteredPass
+            ) {
+                sessionStorage.setItem(config.storageKey, enteredId);
+                const targetUrl = pendingUrl;
+                closeAuthModal();
+
+                if (targetUrl) {
+                    window.location.href = targetUrl;
+                }
+            } else {
+                errorEl.textContent = 'Is card ke liye ID ya Password galat hai. Dobara try karein.';
+                modalEl.classList.remove('shake');
+                void modalEl.offsetWidth;
+                modalEl.classList.add('shake');
+            }
+        }
+
+        // Close modal on backdrop click or Escape key
+        document.getElementById('auth-overlay').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeAuthModal();
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && document.getElementById('auth-overlay').classList.contains('active')) {
+                closeAuthModal();
+            }
+        });
     </script>
 </body>
 </html>
