@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #ffffff;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 12px;
+        }
+
+        /* --- PAGE 1: WELCOME SCREEN --- */
+        #welcome-screen {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100dvh;
+            width: 100%;
+            padding: 16px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .welcome-btn {
+            padding: clamp(16px, 4vw, 25px) clamp(32px, 10vw, 70px);
+            font-size: clamp(1.4rem, 6vw, 2.5rem);
+            font-weight: bold;
+            letter-spacing: clamp(2px, 1vw, 5px);
+            color: #fff;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 75, 43, 0.7);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            max-width: 100%;
+        }
+
+        .welcome-btn:active {
+            transform: scale(0.96);
+        }
+
+        .subtitle {
+            margin-top: 18px;
+            font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+            color: #d1d8e0;
+            letter-spacing: 0.5px;
+            max-width: 340px;
+        }
+
+        /* --- PAGE 2: DASHBOARD WINDOW --- */
+        #dashboard-screen {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            margin: 12px auto;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 18px;
+            padding: clamp(16px, 4vw, 30px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            animation: zoomIn 0.45s ease-out;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dashboard-header h1 {
+            font-size: clamp(1.35rem, 5vw, 2rem);
+            color: #00d2ff;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .header-actions {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .overview-btn {
+            width: 100%;
+            max-width: 340px;
+            padding: 13px 20px;
+            font-size: clamp(0.95rem, 3.8vw, 1.15rem);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            background: linear-gradient(90deg, #00d2ff, #0083b0);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            text-decoration: none;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 20px rgba(0, 210, 255, 0.35);
+        }
+
+        .overview-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* 4 Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 14px;
+            padding: 18px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: clamp(1.05rem, 4vw, 1.25rem);
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #00d2ff;
+            color: #f1f2f6;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 13px 14px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #fff;
+            background: linear-gradient(90deg, #1e3c72, #2a5298);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: transform 0.2s ease, background 0.2s ease;
+            line-height: 1.3;
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+        }
+
+        /* Audio Controls Bar */
+        .audio-bar {
+            display: none;
+            margin-top: 20px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(46, 204, 113, 0.35);
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        #audio-status {
+            font-size: 0.9rem;
+            color: #2ecc71;
+        }
+
+        .audio-btn {
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Tablet & Desktop Enhancements */
+        @media (min-width: 640px) {
+            .header-actions {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .overview-btn {
+                width: 300px;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 22px;
+            }
+
+            .card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 10px 25px rgba(0, 210, 255, 0.3);
+                border-color: rgba(0, 210, 255, 0.5);
+            }
+
+            .action-btn:hover {
+                background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+                transform: translateX(4px);
+            }
+
+            .welcome-btn:hover {
+                transform: scale(1.06);
+                box-shadow: 0 0 40px rgba(255, 75, 43, 1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" src="welcome_song.mp3" preload="metadata"></audio>
+
+    <!-- PAGE 1: WELCOME BUTTON -->
+    <div id="welcome-screen">
+        <button class="welcome-btn" type="button" onclick="openDashboard()">WELCOME</button>
+        <p class="subtitle">Click to enter the Portal &amp; Play Welcome Music</p>
+    </div>
+
+    <!-- PAGE 2: MAIN WINDOW WITH 4 CARDS -->
+    <div id="dashboard-screen">
+        <div class="dashboard-header">
+            <h1>Main Control Panel</h1>
+            <div class="header-actions">
+                <a href="https://kv23-codar.github.io/SDL-lobby-performance/" target="_blank" rel="noopener noreferrer" class="overview-btn">Lobby Overview</a>
+                <a href="https://kv23-codar.github.io/my-first-website/" target="_blank" rel="noopener noreferrer" class="overview-btn">Running Room Overview</a>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-title">1. Staff</div>
+                <div class="btn-container">
+                    <a href="https://forms.gle/WGzW7MZiAKAoAh9u5" target="_blank" rel="noopener noreferrer" class="action-btn">Feed Personal Biodata</a>
+                    <a href="https://chat.whatsapp.com/BEB8TzGCryiHtDMqk8JqqC?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="action-btn">Join CCC Whatsaap Group</a>
+                    <a href="https://kv23-codar.github.io/FSD---WT---DET.-distribution/" target="_blank" rel="noopener noreferrer" class="action-btn">Issue FSD, Walki-Talki, Detonator</a>
+                    <a href="https://forms.gle/Wvr4Sjy4oioYk3ue8" target="_blank" rel="noopener noreferrer" class="action-btn">Feed Energy Consumption</a>
+                    <a href="https://kv23-codar.github.io/PDD-PAD/" target="_blank" rel="noopener noreferrer" class="action-btn">Feed PDD &amp; PAD</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">2. Personal</div>
+                <div class="btn-container">
+                    <a href="#" class="action-btn">My Profile</a>
+                    <a href="#" class="action-btn">Personal Notes</a>
+                    <a href="#" class="action-btn">Payslip &amp; Tax</a>
+                    <a href="#" class="action-btn">Quick Links</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">3. Official use for Lobby Use</div>
+                <div class="btn-container">
+                    <a href="#" class="action-btn">Lobby Sign On / Off</a>
+                    <a href="#" class="action-btn">Crew Details</a>
+                    <a href="#" class="action-btn">Order Book</a>
+                    <a href="#" class="action-btn">Daily Running Report</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">4. Official use for Division work</div>
+                <div class="btn-container">
+                    <a href="#" class="action-btn">Division Circulars</a>
+                    <a href="#" class="action-btn">CLI Data Feed</a>
+                    <a href="#" class="action-btn">Safety &amp; Counselling</a>
+                    <a href="#" class="action-btn">Monthly Reports</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="audio-bar" class="audio-bar">
+            <span id="audio-status">🎵 Welcome Music playing... (Will stop in 20 seconds)</span>
+            <button id="mute-btn" class="audio-btn" type="button" onclick="toggleMute()">Mute</button>
+            <button class="audio-btn" type="button" onclick="stopMusic()">Stop</button>
+        </div>
+    </div>
+
+    <script>
+        let musicTimeout = null;
+
+        function stopMusic() {
+            const audio = document.getElementById('bg-music');
+            const audioBar = document.getElementById('audio-bar');
+
+            if (musicTimeout) {
+                clearTimeout(musicTimeout);
+                musicTimeout = null;
+            }
+
+            audio.pause();
+            audio.currentTime = 0;
+            audioBar.style.display = 'none';
+        }
+
+        function toggleMute() {
+            const audio = document.getElementById('bg-music');
+            const muteBtn = document.getElementById('mute-btn');
+
+            audio.muted = !audio.muted;
+            muteBtn.textContent = audio.muted ? 'Unmute' : 'Mute';
+        }
+
+        function openDashboard() {
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const dashboardScreen = document.getElementById('dashboard-screen');
+            const audio = document.getElementById('bg-music');
+            const audioBar = document.getElementById('audio-bar');
+            const muteBtn = document.getElementById('mute-btn');
+
+            welcomeScreen.style.display = 'none';
+            dashboardScreen.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (musicTimeout) {
+                clearTimeout(musicTimeout);
+            }
+
+            audio.muted = false;
+            muteBtn.textContent = 'Mute';
+            audio.currentTime = 0;
+
+            audio.play().then(() => {
+                audioBar.style.display = 'flex';
+                musicTimeout = setTimeout(() => {
+                    stopMusic();
+                }, 20000);
+            }).catch(error => {
+                console.log("Audio file nahi mili ya browser ne block kiya:", error);
+            });
+        }
+    </script>
+</body>
+</html>
